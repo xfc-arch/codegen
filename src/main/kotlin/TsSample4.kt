@@ -30,6 +30,10 @@ fun main() {
             Copyright (C) 2026 xfc_arch.com            
         """)
 
+        plugins {
+            include(OpenAPIPlugin())
+        }
+
         typescript("TsSample") {
             basePackage("app")
 

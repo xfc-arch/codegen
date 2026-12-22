@@ -35,11 +35,7 @@ fun main() {
             Copyright (C) 2026 xfc_arch.com            
         """)
 
-        plugins {
-            include(OpenAPIPlugin())
-        }
-
-        gradle("KotlinSample", langType = LangType.Kotlin) {
+        gradle("sample5-kotlin", langType = LangType.Kotlin) {
             basePackage("com.example.demo")
 
             moduleSettings {

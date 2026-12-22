@@ -34,11 +34,7 @@ fun main() {
             Copyright (C) 2026 xfc_arch.com            
         """)
 
-        plugins {
-            include(OpenAPIPlugin())
-        }
-
-        gradle("JavaSample") {
+        gradle("sample5-java") {
             basePackage("com.example.demo")
 
             moduleSettings {
