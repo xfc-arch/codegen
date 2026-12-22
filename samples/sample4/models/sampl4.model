@@ -77,6 +77,11 @@ quantity: Quantity
 @Service
 [Service1Impl:Service1]
 
+@Service
+[Service2Impl:Service2]
+
+@Service
+[Service3Impl:Service3]
 
 (microservice1.controllers)
 @RestController
