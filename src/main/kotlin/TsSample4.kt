@@ -32,6 +32,8 @@ fun main() {
 
         plugins {
             include(OpenAPIPlugin())
+            include(SpecMarkdownPlugin())
+            include(SpecMarkdownPlugin("uml", UmlType.Mermaid))
         }
 
         typescript("TsSample") {

@@ -27,7 +27,6 @@ fun main() {
 
         fileHeader("""
             Copyright 2026 xfc_arch.com
-              Test...
         """)
 
         typescript("TsSample") {

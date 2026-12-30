@@ -30,7 +30,6 @@ fun main() {
 
         fileHeader("""
             Copyright 2026 xfc_arch.com
-              Test...
         """)
 
         gradle("KotlinSample", LangType.Kotlin) {

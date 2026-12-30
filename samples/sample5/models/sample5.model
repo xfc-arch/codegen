@@ -22,6 +22,13 @@ value2: Int32
 value1: Int32
 value2: Int32
 
+(domain.data)
+
+<<Enum>>
+[ProductType]
+BUSINESS = 1
+consumer = 2
+
 (domain.entities)
 
 @Entity
@@ -45,7 +52,7 @@ quantity: Quantity
 [Product]
 @pk @auto_increment
 id: Long
-/** test */
+type: ProductType
 name:  ProductName
 price: ProductPrice
 salesDate: DateTime

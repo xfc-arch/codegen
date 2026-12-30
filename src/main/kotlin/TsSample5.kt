@@ -18,6 +18,7 @@ import com.xfc_arch.codegen.domain.core.dsl.dsl
 import com.xfc_arch.codegen.domain.core.modules.ImportExtension
 import com.xfc_arch.codegen.domain.core.modules.typescript
 import com.xfc_arch.codegen.domain.exporters.openapi.OpenAPIPlugin
+import com.xfc_arch.codegen.domain.exporters.spec.SpecMarkdownPlugin
 import com.xfc_arch.codegen.utils.RdbDialect
 import com.xfc_arch.codegen.utils.getAbsolutePath
 import com.xfc_arch.codegen.utils.getCanonicalPath

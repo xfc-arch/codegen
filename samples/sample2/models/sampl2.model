@@ -8,7 +8,6 @@ value: String
 [ProductPrice]
 value: Int32
 
-
 (domain.dto)
 
 @DTO("ProductName")
@@ -23,3 +22,9 @@ value: Int32
 [Settings]
 - fld1: Int32
 - fld2: List<String>
+
+<<Enum>>
+@IdOnly
+[ProductType]
+BUSINESS
+consumer
