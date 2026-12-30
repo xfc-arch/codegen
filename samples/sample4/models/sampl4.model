@@ -98,7 +98,6 @@ quantity: Quantity
 @BaseUrl("/base")
 @DI(["Service2", "Service3"])
 @ExportModels("Service1")
-
 @useDTO
 [Service1RestController]
 

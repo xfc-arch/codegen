@@ -15,8 +15,12 @@
  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 import com.xfc_arch.codegen.domain.agents.typescript.TypeScriptRestClient
+import com.xfc_arch.codegen.domain.agents.typescript.node.ExpressRestController
 import com.xfc_arch.codegen.domain.core.dsl.dsl
 import com.xfc_arch.codegen.domain.core.modules.typescript
+import com.xfc_arch.codegen.domain.exporters.openapi.OpenAPIPlugin
+import com.xfc_arch.codegen.domain.exporters.spec.SpecMarkdownPlugin
+import com.xfc_arch.codegen.domain.exporters.spec.UmlType
 import com.xfc_arch.codegen.utils.getAbsolutePath
 
 fun main() {
@@ -46,14 +50,30 @@ fun main() {
             }
 
             agents {
+                include(ExpressRestController())
                 include(TypeScriptRestClient())
             }
 
-            packages {
-                include("domain.values")
-                include("domain.data")
-                include("domain.dto")
-                include("microservice2.clients")
+            sub("share") {
+                packages {
+                    include("domain.values")
+                    include("domain.data")
+                    include("domain.dto")
+                    include("domain.tables")
+                }
+            }
+
+            sub("microservice1") {
+                packages {
+                    include("microservice1")
+                    include("domain.services")
+                }
+            }
+
+            sub("microservice2") {
+                packages {
+                    include("microservice2")
+                }
             }
         }
     }
