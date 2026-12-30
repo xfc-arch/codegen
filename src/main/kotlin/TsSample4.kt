@@ -28,6 +28,7 @@ fun main() {
         runConfig {
             modelPath = getAbsolutePath("codegen/samples/sample4/models")
             outPath = getAbsolutePath("codegen/samples/sample4/out")
+            pluginOutPath = getAbsolutePath("codegen/samples/sample4/plugin_out")
         }
 
         fileHeader("""

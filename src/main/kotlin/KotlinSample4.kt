@@ -19,6 +19,8 @@ import com.xfc_arch.codegen.domain.core.classes.LangType
 import com.xfc_arch.codegen.domain.core.dsl.dsl
 import com.xfc_arch.codegen.domain.core.modules.gradle
 import com.xfc_arch.codegen.domain.exporters.openapi.OpenAPIPlugin
+import com.xfc_arch.codegen.domain.exporters.spec.SpecMarkdownPlugin
+import com.xfc_arch.codegen.domain.exporters.spec.UmlType
 import com.xfc_arch.codegen.utils.getAbsolutePath
 import com.xfc_arch.codegen.utils.getCanonicalPath
 
@@ -36,6 +38,8 @@ fun main() {
 
         plugins {
             include(OpenAPIPlugin())
+            include(SpecMarkdownPlugin())
+            include(SpecMarkdownPlugin("uml", UmlType.Mermaid))
         }
 
         gradle("KotlinSpringSample", langType = LangType.Kotlin) {
