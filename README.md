@@ -26,23 +26,27 @@ please note that we assume no responsibility for the generated code.
 ### Programming Languages
 * Java, TypeScript, Kotlin
 ### Frameworks
-* SpringBoot
+* SpringBoot (Java/Kotlin)
+* Express (TypeScript)
+### Mapper DB
+* H2 (Java/Kotlin)
+* PostgreSQL (Java/Kotlin/TypeScript)
+### Spec Generation
+* OpenAPI
+* Markdown
 ### Build Systems
-* Gradle
+* Gradle, NPM
 
 ------------------------------------------------------------------------
 ## Future development
 
 ### Additional Programming Languages
-* C#
 * Python (experimental)
 * Rust (experimental)
+* C#
 
 ### Additional Build Systems
 * Maven
-
-### Additional Agents
-* Repository/Entity/SQL Mapper (generated code that directly manipulates SQL)
 
 ### AI-Driven Development (experimental)
 This tool may facilitate AI-driven development. While it does not directly generate the final source code from requirements,
@@ -158,17 +162,47 @@ dsl {
 ```
 ### Plugins Block
 Plugins block allows user to specify plugin to run.
-```
+
+``` 
 dsl {
     plugins {
         include(OpenAPIPlugin())
     }
 ```
+
+Plugins can generate files under '{working directory}/{plugin-output-root}/{plugin-folder}/'. plugin-output-root is 'plugin_out' by default.
+```
+{working directory}/
+   └ plugin_out
+         ├─ {plugin1}
+         |     └─ files gnerated by the plugin1.
+         └─ {plugin2}
+               └─ files gnerated by the plugin2.     
+```
+
+Users can change the relative output path by runConfig.pluginOutPath.
+``` kotlin
+e.g.
+    dsl {
+        runConfig {
+            pluginOutPath = getAbsolutePath("codegen/samples/sample4/plugin_out")
+        }
+```
+
+
+### Built-in plugin
+- OpenAPIPlugin   
+  generates an OpenAPI specification in YAML from @RestController models."open-api" is the plugin-folder by default.
+- SpecMarkdownPlugin   
+  generates Markdown specification. "spec" is the plugin-folder by default.   
+   - includes Mermaid UML class diagram if UmlType.Mermaid is specified in parameter.   
+     `e.g. SpecMarkdownPlugin(UmlType.Mermaid)` 
+
 ### Custom plugin
 Users can easily create plugins by declaring class extends AbstractPlugin.
 basePath is required to specify output sub folder name. 
 ```
-class OpenAPIPlugin(basePath: String = "open-api"): AbstractPlugin(basePath) {
+class CustomPlugin(basePath: String = "custom-plugin"): AbstractPlugin(basePath) {
 }
 ```
 
@@ -178,7 +212,7 @@ Models are defined in text using a UML-like syntax.
 
 ### Comments
 Comments are specified after '//' or enclosed within '/*  */'.
-```
+``` kotlin
 // Comment
 /* Comment */
 
@@ -188,7 +222,7 @@ Comments are specified after '//' or enclosed within '/*  */'.
 ```
 ### Documents
 Documents are enclosed within '/**  */'.
-```
+``` kotlin
 /** document */
 
 /**
@@ -199,7 +233,7 @@ Documents are enclosed within '/**  */'.
 ### Packages
 Packages can be defined by enclosing the package path in brackets ( ). The package path is delimited by periods ('.').   
 Class models described following a package definition are scoped to that package.
-```
+``` 
 (domain.values)
 ```
 

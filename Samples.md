@@ -306,6 +306,37 @@ fun main() {
 (4) In Rest Controller, injected service methods are exported. Call code for the service method is automatically created.  
 (5) If the exported method's parameter and result types has DTO model, use it. 
 
+### Plugins
+
+```kotlin
+fun main() {
+    dsl {
+        plugins {
+            include(OpenAPIPlugin())       // (1)
+            include(SpecMarkdownPlugin())  // (2)
+            include(SpecMarkdownPlugin("uml", UmlType.Mermaid)) // (3)
+        }
+    }
+}
+```
+
+(1) Generates OpenAPI API specification from @RestController models. "open-api" is the output folder by default.   
+(2) Generates Specification in Markdown. "spec" is the output folder by default.    
+(3) Generates Specification in Markdown with Mermaid Class diagrams.    
+    "uml" is specified as the first parameter to change output folder.   
+
+Output image:   
+```
+{working directory}/
+   └ plugin_out
+         ├─ open-api
+         |   └─ module1_restcontroller.yml   // (1)
+         ├─ spec
+         |   └─ spec.md   // (2)
+         └─ uml
+             └─ spec.md   // (3)     
+```
+
 ------------------------------------------------------------------------
 ## Sample5
 Sample5 explains how to use Repository / Mapper Agents.
